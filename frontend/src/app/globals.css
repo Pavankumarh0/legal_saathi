@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 245, 245, 240; /* Off-white text */
+  --background-rgb: 10, 10, 9; /* Very dark warm gray/brown */
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: rgb(var(--background-rgb));
+  background-color: #0a0a09; /* Fallback */
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(197, 149, 91, 0.3); /* Light brown selection */
+  color: white;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Analysis card animations */
+.analysis-card {
+  @apply transition-all duration-200 ease-in-out;
+}
+
+.analysis-card:hover {
+  @apply transform -translate-y-1 shadow-lg;
+}
